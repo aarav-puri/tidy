@@ -299,6 +299,11 @@ enum DemoData {
     static let memory = MemorySample(total: 24 * 1_073_741_824, app: 9_800_000_000, wired: 3_100_000_000, compressed: 1_400_000_000,
                                      cached: 6_200_000_000, free: 2_600_000_000, swapUsed: 210_000_000, pressure: .normal)
 
+    /// Efficiency cores first, then performance cores, as the kernel lists them.
+    static let coreLoads: [Double] = [0.22, 0.18, 0.25, 0.2, 0.86, 0.81, 0.9, 0.78, 0.62, 0.71, 0.55, 0.68]
+
+    static let battery = BatteryInfo(charge: 0.74, isCharging: false, isPluggedIn: false, cycleCount: 212, maximumCapacity: 0.91)
+
     static let processes: [ProcessSample] = [
         ProcessSample(id: 4101, name: "Xcode", path: "/Applications/Xcode.app/Contents/MacOS/Xcode", cpuPercent: 38.4, memory: 2_840_000_000),
         ProcessSample(id: 4102, name: "Google Chrome", path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", cpuPercent: 14.2, memory: 1_920_000_000),

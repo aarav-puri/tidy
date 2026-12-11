@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
-    case dashboard
+    case dashboard, health
     case smartCleanup, storageExplorer, largeFiles, duplicates, downloads
     case appManager, leftovers, loginItems
     case performance, maintenance
@@ -12,6 +12,7 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .dashboard: "Dashboard"
+        case .health: "Health"
         case .smartCleanup: "Smart Cleanup"
         case .storageExplorer: "Storage Explorer"
         case .largeFiles: "Large & Old Files"
@@ -30,6 +31,7 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .dashboard: "rectangle.3.group"
+        case .health: "heart.text.square"
         case .smartCleanup: "eraser"
         case .storageExplorer: "chart.pie"
         case .largeFiles: "doc.badge.clock"
@@ -49,6 +51,7 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
     var tint: Color {
         switch self {
         case .dashboard: .blue
+        case .health: .green
         case .smartCleanup: .teal
         case .storageExplorer: .purple
         case .largeFiles: .orange
@@ -69,7 +72,7 @@ enum SidebarItem: String, Hashable, CaseIterable, Identifiable {
         var id: String { rawValue }
         var items: [SidebarItem] {
             switch self {
-            case .overview: [.dashboard]
+            case .overview: [.dashboard, .health]
             case .storage: [.smartCleanup, .storageExplorer, .largeFiles, .duplicates, .downloads]
             case .applications: [.appManager, .leftovers, .loginItems]
             case .system: [.performance, .maintenance]

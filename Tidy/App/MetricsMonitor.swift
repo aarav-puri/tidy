@@ -22,8 +22,16 @@ final class MetricsMonitor {
     private(set) var processes: [ProcessSample] = []
     private(set) var processesInspected = 0
     private(set) var processesTotal = 0
+    private(set) var coreLoads: [Double] = []
+    private(set) var networkDown: Double = 0
+    private(set) var networkUp: Double = 0
+    private(set) var networkDownHistory: [MetricPoint] = []
+    private(set) var networkUpHistory: [MetricPoint] = []
+    private(set) var battery: BatteryInfo?
+    private(set) var heat = HeatLevel(ProcessInfo.processInfo.thermalState)
 
     @ObservationIgnored private let sampler = SystemSampler()
+    @ObservationIgnored private let sensors = HealthSensors()
     @ObservationIgnored private var consumers: [String: Bool] = [:]
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var tick = 0
@@ -58,7 +66,14 @@ final class MetricsMonitor {
         async let cpuSample = sampler.cpu()
         async let memorySample = sampler.memory()
         async let disk = sampler.diskThroughput()
+        async let cores = sensors.coreLoads()
+        async let network = sensors.networkThroughput()
+        async let batterySample = sensors.battery()
         let (c, m, d) = await (cpuSample, memorySample, disk)
+        let (k, n, b) = await (cores, network, batterySample)
+        heat = HeatLevel(ProcessInfo.processInfo.thermalState)
+        battery = b
+        if let k { coreLoads = k }
         let now = Date.now
         tick += 1
         if let c {
@@ -74,6 +89,12 @@ final class MetricsMonitor {
             diskWrite = d.write
             append(&diskReadHistory, d.read, now)
             append(&diskWriteHistory, d.write, now)
+        }
+        if let n {
+            networkDown = n.down
+            networkUp = n.up
+            append(&networkDownHistory, n.down, now)
+            append(&networkUpHistory, n.up, now)
         }
         if wantsProcesses {
             let result = await sampler.processes(limit: 12)
@@ -113,6 +134,15 @@ extension MetricsMonitor {
         processes = DemoData.processes
         processesInspected = 412
         processesTotal = 486
+        coreLoads = DemoData.coreLoads
+        let down = DemoData.series(count, base: 380_000, swing: 320_000, seed: 4.2).map { max(0, $0) }
+        let up = DemoData.series(count, base: 110_000, swing: 90_000, seed: 5.1).map { max(0, $0) }
+        networkDownHistory = points(down)
+        networkUpHistory = points(up)
+        networkDown = down.last ?? 0
+        networkUp = up.last ?? 0
+        battery = DemoData.battery
+        heat = .normal
         tick = count
     }
 }

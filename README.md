@@ -33,6 +33,7 @@ Tidy finds the files taking up space on your Mac, from old caches and app leftov
 - **Large & Old Files.** Filter by size, kind and when you last opened them.
 - **Downloads.** Old installers, disk images and archives, with the site each one came from.
 - **App Manager and App Leftovers.** See every app's size and last opened date, uninstall with its related files, and clear data left behind by apps you already deleted.
+- **Health.** A health score, the few things worth a look, and live CPU (per core), heat, network, memory, storage and battery.
 - **Login Items, Performance and Maintenance.** See what runs at login and in the background, check CPU and memory, and run disk health checks.
 - **Activity History.** Everything Tidy moved, with Put Back.
 

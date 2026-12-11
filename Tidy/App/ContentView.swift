@@ -61,6 +61,7 @@ struct ContentView: View {
     private var detail: some View {
         switch app.selection ?? .dashboard {
         case .dashboard: DashboardView()
+        case .health: HealthView()
         case .smartCleanup: SmartCleanupView()
         case .storageExplorer: StorageExplorerView()
         case .largeFiles: LargeFilesView()
